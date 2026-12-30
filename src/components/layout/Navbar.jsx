@@ -164,6 +164,7 @@ function ExternalLink({
     <Anchor
       {...(layoutId ? { layout: true, layoutId } : {})}
       href={href}
+      onClick={() => { if (href.startsWith("mailto:") && typeof window.gtag === "function") window.gtag("event", "email_click"); }}
       target={
         href.startsWith("http") || href.endsWith(".pdf") ? "_blank" : undefined
       }
